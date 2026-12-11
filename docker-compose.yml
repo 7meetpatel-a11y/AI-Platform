@@ -1,0 +1,16 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment: {POSTGRES_USER: app, POSTGRES_PASSWORD: app, POSTGRES_DB: aiplatform}
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+  api:
+    build: ./backend
+    env_file: ./backend/.env
+    environment: {DATABASE_URL: "postgresql+psycopg://app:app@db:5432/aiplatform", STORAGE_DIR: /data}
+    ports: ["8000:8000"]
+    depends_on: [db]
+    volumes: [files:/data]
+volumes:
+  pgdata:
+  files:

@@ -1,0 +1,22 @@
+.env
+storage/
+node_modules/
+dist/
+__pycache__/
+*.db
+
+# Environment variables and API keys
+.env.*
+!.env.example
+
+# Python
+*.pyc
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
