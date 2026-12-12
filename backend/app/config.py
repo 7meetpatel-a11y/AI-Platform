@@ -1,10 +1,10 @@
 from pydantic_settings import BaseSettings
 
 class Settings(BaseSettings):
-    database_url: str = "postgresql+psycopg://app:app@localhost:5432/aiplatform"
-    jwt_secret: str = "change-me"
+    database_url: str = "mongodb+srv://7meetpatel_db_user:6azPnu7M6v3D7DhW@cluster0.hnpkci3.mongodb.net"
+    jwt_secret: str = "8f3c9a71d2e6b405a8c1f739e0b52d64c7a91f3e6b8052d4a9c7f1e638b5d20a"
     jwt_minutes: int = 60 * 24
-    cors_origins: str = "http://localhost:5173"
+    cors_origins: str = "https://ai-platform-onvb.vercel.app,http://localhost:5173"
     gemini_api_key: str = ""
     gemini_models: str = "gemini-2.5-flash"
     mistral_api_key: str = ""

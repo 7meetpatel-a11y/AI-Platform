@@ -19,8 +19,19 @@ async def lifespan(_):
     yield
 
 app = FastAPI(title="All-in-One AI Platform", lifespan=lifespan, dependencies=[Depends(rate_limit)])
-app.add_middleware(CORSMiddleware, allow_origins=settings.cors_origins.split(","),
-                   allow_methods=["*"], allow_headers=["*"])
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        origin.strip()
+        for origin in settings.cors_origins.split(",")
+        if origin.strip()
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 app.include_router(auth.router)
 app.include_router(chat.router)
 app.include_router(documents.router)
